@@ -245,6 +245,7 @@ Quiz Service declares a Feign client:
 public interface QuizInterface {
     // Question Service API mappings
 }
+```
 
 <img width="1022" height="582" alt="image" src="https://github.com/user-attachments/assets/5c687124-2fbc-40b1-9d47-1c03e7fb879c" />
 
