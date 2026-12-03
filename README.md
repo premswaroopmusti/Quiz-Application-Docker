@@ -355,15 +355,13 @@ The response contains the created quiz details, including its generated quiz ID.
 Retrieves the questions associated with a quiz.
 
 **Endpoint**
-```
-GET /quiz-service/quiz/get/{id}
-```
+
+`GET /quiz-service/quiz/get/{id}`
+
 
 **Example**
 
-```
-GET http://localhost:8765/quiz-service/quiz/get/1
-```
+`GET http://localhost:8765/quiz-service/quiz/get/1`
 
 Replace 1 with the quiz ID returned by the Create a Quiz API.
 
