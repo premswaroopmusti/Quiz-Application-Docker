@@ -341,6 +341,7 @@ Creates a quiz for the specified category and number of questions.
   "numQuestions": 5,
   "title": "Java Quiz"
 }
+```
 
 <img width="1037" height="652" alt="image" src="https://github.com/user-attachments/assets/79c98163-166d-4340-a0f1-c42bb81b65a1" />
 
