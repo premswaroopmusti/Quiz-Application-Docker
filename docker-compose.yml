@@ -1,0 +1,96 @@
+
+services:
+
+  question-db:
+    image: postgres:17
+    container_name: question-db
+    ports:
+      - "5435:5432"
+    environment:
+      POSTGRES_DB: questiondb
+      POSTGRES_USER: quizapp
+      POSTGRES_PASSWORD: quizapp123
+    volumes:
+      - question-db-data:/var/lib/postgresql/data
+      - ./docker/postgres/questiondb/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U quizapp -d questiondb"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  quiz-db:
+    image: postgres:17
+    container_name: quiz-db
+    ports:
+      - "5434:5432"
+    environment:
+      POSTGRES_DB: quizdb
+      POSTGRES_USER: quizapp
+      POSTGRES_PASSWORD: quizapp123
+    volumes:
+      - quiz-db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U quizapp -d quizdb"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  service-registry:
+    image: premswaroopmusti/service-registry:v1
+    container_name: service-registry
+    ports:
+      - "8761:8761"
+    environment:
+      EUREKA_HOSTNAME: service-registry
+
+  question-service:
+    image: premswaroopmusti/question-service:v1
+    container_name: question-service
+    ports:
+      - "8080:8080"
+    environment:
+      DB_URL: jdbc:postgresql://question-db:5432/questiondb
+      DB_USERNAME: quizapp
+      DB_PASSWORD: quizapp123
+      EUREKA_URL: http://service-registry:8761/eureka/
+    depends_on:
+      question-db:
+        condition: service_healthy
+      service-registry:
+        condition: service_started
+
+  quiz-service:
+    image: premswaroopmusti/quiz-service:v1
+    container_name: quiz-service
+    ports:
+      - "8090:8090"
+    environment:
+      DB_URL: jdbc:postgresql://quiz-db:5432/quizdb
+      DB_USERNAME: quizapp
+      DB_PASSWORD: quizapp123
+      EUREKA_URL: http://service-registry:8761/eureka/
+    depends_on:
+      quiz-db:
+        condition: service_healthy
+      service-registry:
+        condition: service_started
+      question-service:
+        condition: service_started
+
+  api-gateway:
+    image: premswaroopmusti/api-gateway:v1
+    container_name: api-gateway
+    ports:
+      - "8765:8765"
+    environment:
+      EUREKA_URL: http://service-registry:8761/eureka/
+    depends_on:
+      service-registry:
+        condition: service_started
+      quiz-service:
+        condition: service_started
+
+volumes:
+  question-db-data:
+  quiz-db-data:
