@@ -109,6 +109,8 @@ The application follows a microservices architecture with Docker Compose managin
                  |      Port: 5434      |
                  +----------------------+
 
+```
+
 <img width="1126" height="480" alt="image" src="https://github.com/user-attachments/assets/7745746f-8a33-4441-b58f-5fa99a1bba1e" />
 
 <img width="1050" height="600" alt="image" src="https://github.com/user-attachments/assets/f82ddfb3-6148-4c4a-941d-21de34b21dc1" />
