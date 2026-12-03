@@ -141,7 +141,7 @@ No local Java or Maven installation is required to run the application using Doc
 
 ### Run the Application
 
-#### Clone the repository:
+**Clone the repository:**
 
 ```bash
 git clone https://github.com/premswaroopmusti/Quiz-Application-Docker.git
