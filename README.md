@@ -146,6 +146,8 @@ Clone the repository:
 ```bash
 git clone https://github.com/premswaroopmusti/Quiz-Application-Docker.git
 
+```
+
 <img width="1107" height="561" alt="image" src="https://github.com/user-attachments/assets/25cbb9de-b2a1-42fa-aa1a-953dc69d9a98" />
 
 <img width="1100" height="547" alt="image" src="https://github.com/user-attachments/assets/6de6ee59-9aea-4b5e-b216-ce83303b34d5" />
