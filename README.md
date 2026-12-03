@@ -372,9 +372,8 @@ Submits answers for a quiz and retrieves the calculated score.
 
 **Endpoint**
 
-```
-POST /quiz-service/quiz/submit/{id}
-```
+
+`POST /quiz-service/quiz/submit/{id}`
 
 Replace {id} with the quiz ID returned during quiz creation.
 
