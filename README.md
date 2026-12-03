@@ -148,11 +148,30 @@ git clone https://github.com/premswaroopmusti/Quiz-Application-Docker.git
 
 ```
 
-<img width="1107" height="561" alt="image" src="https://github.com/user-attachments/assets/25cbb9de-b2a1-42fa-aa1a-953dc69d9a98" />
+Navigate into the project:
 
-<img width="1100" height="547" alt="image" src="https://github.com/user-attachments/assets/6de6ee59-9aea-4b5e-b216-ce83303b34d5" />
+```
+cd Quiz-Application-Docker
 
-<img width="1100" height="312" alt="image" src="https://github.com/user-attachments/assets/9b52bbdc-0064-412f-8dd0-db8a60153ab0" />
+```
+
+Start all services:
+
+```
+docker compose up -d
+
+```
+
+Docker Compose automatically pulls the required images from Docker Hub and starts all six containers.
+
+Verify Running Containers
+
+```
+
+docker compose ps
+
+```
+
 
 ---
 
