@@ -343,9 +343,46 @@ Creates a quiz for the specified category and number of questions.
 }
 ```
 
-<img width="1037" height="652" alt="image" src="https://github.com/user-attachments/assets/79c98163-166d-4340-a0f1-c42bb81b65a1" />
+**Expected Response**
 
-<img width="912" height="397" alt="image" src="https://github.com/user-attachments/assets/eea07f62-73b5-46a6-87d1-0f1bf75df424" />
+```
+201 Created
+```
+
+The response contains the created quiz details, including its generated quiz ID.
+
+### 2. Get Quiz Questions
+Retrieves the questions associated with a quiz.
+
+**Endpoint**
+```
+GET /quiz-service/quiz/get/{id}
+```
+
+**Example**
+
+```
+GET http://localhost:8765/quiz-service/quiz/get/1
+```
+
+Replace 1 with the quiz ID returned by the Create a Quiz API.
+
+The response contains the quiz details and question information without exposing the correct answers.
+
+### 3. Submit Quiz Answers
+Submits answers for a quiz and retrieves the calculated score.
+
+**Endpoint**
+
+```
+POST /quiz-service/quiz/submit/{id}
+```
+
+Replace {id} with the quiz ID returned during quiz creation.
+
+The request body must contain the answer responses expected by the Quiz Service.
+
+The Quiz Service forwards the submitted answers to Question Service for score calculation.
 
 ---
 
