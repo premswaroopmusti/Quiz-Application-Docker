@@ -247,9 +247,43 @@ public interface QuizInterface {
 }
 ```
 
-<img width="1022" height="582" alt="image" src="https://github.com/user-attachments/assets/5c687124-2fbc-40b1-9d47-1c03e7fb879c" />
+The Feign client calls Question Service to generate question IDs, retrieve question details, and calculate scores.
 
-<img width="1107" height="707" alt="image" src="https://github.com/user-attachments/assets/47b4f0e4-e098-4490-8640-88dcdfc976b4" />
+### 3. Eureka Service Registry
+The Service Registry provides a central place for service registration and discovery.
+
+**Implementation**
+
+- Uses Spring Cloud Netflix Eureka Server.
+- Enables the server using @EnableEurekaServer.
+  
+**Dashboard**
+
+Open the Eureka dashboard:
+
+`http://localhost:8761`
+
+The dashboard can be used to view registered application instances and their status.
+
+### 4. API Gateway
+The API Gateway provides a single entry point for client requests and forwards requests to the appropriate backend service.
+
+**Implementation**
+
+- Spring Cloud Gateway Server MVC (Servlet-based Gateway).
+- Eureka Client for service discovery.
+  
+**How the Route Works**
+
+A client sends:
+
+`http://localhost:8765/quiz-service/quiz/get/1`
+
+The Gateway:
+1. Matches the /quiz-service/** path.
+2. Uses lb://quiz-service to resolve a Quiz Service instance through service discovery and Spring Cloud LoadBalancer.
+3. Removes the first path segment (/quiz-service) using StripPrefix=1.
+4. Forwards /quiz/get/1 to Quiz Service.
 
 ---
 
