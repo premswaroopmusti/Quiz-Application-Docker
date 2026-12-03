@@ -147,13 +147,13 @@ No local Java or Maven installation is required to run the application using Doc
 git clone https://github.com/premswaroopmusti/Quiz-Application-Docker.git
 ```
 
-#### Navigate into the project:
+**Navigate into the project:**
 
 ```
 cd Quiz-Application-Docker
 ```
 
-#### Start all services:
+**Start all services:**
 
 ```
 docker compose up -d
@@ -161,7 +161,7 @@ docker compose up -d
 
 Docker Compose automatically pulls the required images from Docker Hub and starts all six containers.
 
-#### Verify Running Containers
+**Verify Running Containers**
 
 ```
 docker compose ps
